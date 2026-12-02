@@ -22,14 +22,16 @@ Python, Django, Django REST Framework, SQLite
 
 ## Run it locally
 ```bash
-git clone https://github.com/sumi74/booking-api.git
-cd booking-api
+git clone https://github.com/sumi74/Appointment-booking-API.git
+cd Appointment-booking-API
 python -m venv venv
 venv\Scripts\activate        # Mac/Linux: source venv/bin/activate
-python -m pip install django djangorestframework
+python -m pip install -r requirements.txt
+copy config\.env.example config\.env   # Mac/Linux: cp config/.env.example config/.env  (then fill in SECRET_KEY)
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
+# API docs (Swagger): http://127.0.0.1:8000/api/docs/
 ```
 
 ## Run the tests
