@@ -4,7 +4,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 
 from .models import Booking, Service
-from .permissions import IsOwnerOrReadOnly
+from core.permissions import IsOwnerOrReadOnly
 from .serializers import BookingSerializer, ServiceSerializer
 
 
@@ -36,7 +36,7 @@ class BookingViewSet(viewsets.ModelViewSet):
     def cancel(self, request, pk=None):
         booking = self.get_object()
         if booking.status == "cancelled":
-            return Response({"detail": "Already cancelled."}, status=400)
+            return Response({"detail": "Booking is already cancelled."}, status=400)
         booking.status = "cancelled"
         booking.save()
         return Response(self.get_serializer(booking).data)

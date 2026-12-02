@@ -1,3 +1,8 @@
+## Languages
+
+- 🇬🇧 English
+- 🇹🇷 [Türkçe](README_tr.md)
+
 # Appointment Booking API
 
 A REST API for a salon or clinic, built with Django and Django REST Framework. Customers book services, and the API prevents double bookings.
